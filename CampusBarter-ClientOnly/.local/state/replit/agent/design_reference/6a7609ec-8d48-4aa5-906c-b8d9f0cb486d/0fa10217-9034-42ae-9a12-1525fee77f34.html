@@ -1,0 +1,1045 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Barter System - Trade & Exchange Items</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    chart: {
+                        "1": "var(--chart-1)",
+                        "2": "var(--chart-2)",
+                        "3": "var(--chart-3)",
+                        "4": "var(--chart-4)",
+                        "5": "var(--chart-5)",
+                    }
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --card: #fcfcfc;
+            --ring: hsl(0, 0%, 41.96%);
+            --input: #b5b5b5;
+            --muted: #e3e3e3;
+            --accent: hsl(0, 0%, 100%);
+            --border: #e8e8e8;
+            --radius: 0.8rem;
+            --shadow: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+            --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+            --chart-2: hsl(159.7826, 100%, 36.0784%);
+            --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+            --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+            --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+            --popover: hsl(45, 25%, 97%);
+            --primary: #eb1a4e;
+            --sidebar: hsl(45, 25%, 97%);
+            --spacing: 0.25rem;
+            --font-mono: Menlo, monospace;
+            --font-sans: 'Poppins', sans-serif;
+            --secondary: #c4c4c4;
+            --shadow-lg: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 4px 6px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-md: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 2px 4px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-sm: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 1px 2px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00), 0px 8px 10px -1px hsl(9, 75%, 61% / 0.00);
+            --shadow-xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --background: #f0f0f0;
+            --font-serif: 'Poppins', sans-serif;
+            --foreground: #1a1a1a;
+            --shadow-2xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --shadow-2xs: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
+            --destructive: hsl(0, 0%, 0%);
+            --sidebar-ring: hsl(9, 75%, 61%);
+            --sidebar-accent: hsl(25, 45%, 80%);
+            --sidebar-border: hsl(45, 15%, 80%);
+            --card-foreground: hsl(0, 0%, 0%);
+            --sidebar-primary: hsl(9, 75%, 61%);
+            --tracking-normal: 0em;
+            --muted-foreground: #212121;
+            --accent-foreground: hsl(0, 0%, 10.2%);
+            --popover-foreground: hsl(0, 0%, 100%);
+            --primary-foreground: #ffffff;
+            --sidebar-foreground: hsl(20, 14%, 17%);
+            --secondary-foreground: #1a1a1a;
+            --destructive-foreground: #ffffff;
+            --sidebar-accent-foreground: hsl(20, 14%, 17%);
+            --sidebar-primary-foreground: hsl(0, 0%, 100%);
+        }
+
+        .dark {
+            --card: hsl(20, 14%, 8%);
+            --ring: hsl(9, 75%, 61%);
+            --input: hsl(20, 14%, 18%);
+            --muted: hsl(20, 14%, 15%);
+            --accent: hsl(25, 45%, 20%);
+            --border: hsl(20, 14%, 15%);
+            --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+            --chart-2: hsl(159.7826, 100%, 36.0784%);
+            --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+            --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+            --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+            --popover: hsl(20, 14%, 4%);
+            --primary: hsl(9, 75%, 61%);
+            --sidebar: hsl(20, 14%, 8%);
+            --secondary: hsl(30, 15%, 52%);
+            --background: hsl(20, 14%, 4%);
+            --foreground: hsl(45, 25%, 91%);
+            --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+            --sidebar-ring: hsl(9, 75%, 61%);
+            --sidebar-accent: hsl(25, 45%, 20%);
+            --sidebar-border: hsl(20, 14%, 15%);
+            --card-foreground: hsl(45, 25%, 85%);
+            --sidebar-primary: hsl(9, 75%, 61%);
+            --muted-foreground: hsl(45, 15%, 46%);
+            --accent-foreground: hsl(45, 25%, 85%);
+            --popover-foreground: hsl(45, 25%, 91%);
+            --primary-foreground: hsl(0, 0%, 100%);
+            --sidebar-foreground: hsl(45, 25%, 85%);
+            --secondary-foreground: hsl(0, 0%, 100%);
+            --destructive-foreground: hsl(0, 0%, 100%);
+            --sidebar-accent-foreground: hsl(45, 25%, 85%);
+            --sidebar-primary-foreground: hsl(0, 0%, 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-animation {
+            transition: all 0.2s ease;
+        }
+        .btn-animation:hover {
+            transform: translateY(-1px);
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    <div id="root">
+        <!-- @COMPONENT: App -->
+        <div class="app">
+            <!-- @COMPONENT: Navbar -->
+            <nav class="bg-card border-b border-border sticky top-0 z-50 shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <div class="flex items-center space-x-8">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-exchange-alt text-primary text-xl"></i>
+                                <span class="text-xl font-bold text-primary">BarterHub</span>
+                            </div>
+                            <div class="hidden md:flex space-x-6">
+                                <a href="#home" class="nav-link active text-primary font-medium hover:text-primary/80 transition-colors">Home</a>
+                                <a href="#add-item" class="nav-link text-foreground hover:text-primary transition-colors">Add Item</a>
+                                <a href="#my-listings" class="nav-link text-foreground hover:text-primary transition-colors">My Listings</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button class="hidden sm:flex items-center space-x-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg btn-animation hover:bg-primary/90">
+                                <i class="fas fa-user"></i>
+                                <span>Profile</span>
+                            </button>
+                            <button class="md:hidden text-foreground">
+                                <i class="fas fa-bars text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- @END_COMPONENT: Navbar -->
+
+            <!-- @COMPONENT: Main Content -->
+            <main class="flex-1">
+                <!-- @COMPONENT: Home Page -->
+                <div id="home-page" class="page-container">
+                    <!-- Hero Section -->
+                    <section class="bg-gradient-to-br from-primary/5 to-accent/5 py-16">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center fade-in">
+                                <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                                    Trade Smart, Save Money
+                                </h1>
+                                <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                                    Connect with fellow students to buy, sell, and exchange items. From textbooks to electronics, find what you need at student-friendly prices.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <button class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium btn-animation hover:bg-primary/90">
+                                        <i class="fas fa-search mr-2"></i>Browse Items
+                                    </button>
+                                    <button class="bg-card text-card-foreground border border-border px-8 py-3 rounded-lg font-medium btn-animation hover:bg-muted">
+                                        <i class="fas fa-plus mr-2"></i>Post an Item
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- @COMPONENT: CategoryFilter -->
+                    <section class="py-8 bg-card border-b border-border">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex flex-wrap justify-center gap-4 slide-up">
+                                <button class="category-btn active bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium btn-animation">
+                                    <i class="fas fa-th-large mr-2"></i>All
+                                </button>
+                                <button class="category-btn bg-muted text-muted-foreground px-6 py-2 rounded-full font-medium btn-animation hover:bg-primary hover:text-primary-foreground">
+                                    <i class="fas fa-book mr-2"></i>Books
+                                </button>
+                                <button class="category-btn bg-muted text-muted-foreground px-6 py-2 rounded-full font-medium btn-animation hover:bg-primary hover:text-primary-foreground">
+                                    <i class="fas fa-laptop mr-2"></i>Electronics
+                                </button>
+                                <button class="category-btn bg-muted text-muted-foreground px-6 py-2 rounded-full font-medium btn-animation hover:bg-primary hover:text-primary-foreground">
+                                    <i class="fas fa-tshirt mr-2"></i>Clothes
+                                </button>
+                                <button class="category-btn bg-muted text-muted-foreground px-6 py-2 rounded-full font-medium btn-animation hover:bg-primary hover:text-primary-foreground">
+                                    <i class="fas fa-ellipsis-h mr-2"></i>Others
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- @END_COMPONENT: CategoryFilter -->
+
+                    <!-- Items Grid -->
+                    <section class="py-12">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex justify-between items-center mb-8">
+                                <h2 class="text-2xl font-bold text-foreground">Latest Items</h2>
+                                <div class="flex items-center space-x-2 text-muted-foreground">
+                                    <i class="fas fa-sort"></i>
+                                    <select class="bg-card border border-border rounded-lg px-3 py-2 text-sm">
+                                        <option>Recent</option>
+                                        <option>Price: Low to High</option>
+                                        <option>Price: High to Low</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- @MAP: items.map(item => ( -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- College textbook for calculus course -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Calculus textbook" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">Calculus Early Transcendentals</h3>
+                                            <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">Books</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">9th Edition textbook in excellent condition. Used for MATH 1151 course.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$85</span>
+                                                <span class="text-xs text-muted-foreground line-through">$320</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Sarah M.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>2 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- Laptop computer for college student -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Laptop computer" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">MacBook Pro 13" (2019)</h3>
+                                            <span class="bg-chart-1/10 text-chart-1 px-2 py-1 rounded-full text-xs font-medium">Electronics</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">Great condition laptop, perfect for college work. Includes charger and case.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$850</span>
+                                                <span class="text-xs text-muted-foreground line-through">$1,299</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Mike R.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>1 week ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- Casual college clothing item -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="College hoodie" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">University Hoodie (Size M)</h3>
+                                            <span class="bg-chart-3/10 text-chart-3 px-2 py-1 rounded-full text-xs font-medium">Clothes</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">Official university merchandise, barely worn. Perfect for campus life.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="bg-chart-2 text-white px-2 py-1 rounded text-xs font-medium">Exchange Only</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Alex K.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>3 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- College dorm furniture item -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Desk lamp" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">Modern Desk Lamp</h3>
+                                            <span class="bg-chart-4/10 text-chart-4 px-2 py-1 rounded-full text-xs font-medium">Others</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">Adjustable LED desk lamp, perfect for late night studying. Great condition.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$25</span>
+                                                <span class="text-xs text-muted-foreground line-through">$60</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Emma L.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>5 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- Another textbook example -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Chemistry textbook" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">Organic Chemistry Textbook</h3>
+                                            <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">Books</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">8th Edition with study guide. Notes included. Great for CHEM 2510.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$120</span>
+                                                <span class="text-xs text-muted-foreground line-through">$380</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">David W.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>1 day ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- Electronics item -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://pixabay.com/get/g18be1c09aa716947f42bea3863ea91c65eeae85961c8610dcf12b95aacce874468fdcaf6c3e4a9f249a160fd7487f7ab9db43e0883c103bd4474ad43f0b18817_1280.jpg" alt="Bluetooth headphones" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">Sony Wireless Headphones</h3>
+                                            <span class="bg-chart-1/10 text-chart-1 px-2 py-1 rounded-full text-xs font-medium">Electronics</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">Noise-cancelling headphones, perfect for studying. Includes case and cables.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$180</span>
+                                                <span class="text-xs text-muted-foreground line-through">$350</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Lisa P.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>4 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- @COMPONENT: ItemCard -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover slide-up">
+                                    <!-- Clothing item -->
+                                    <div class="aspect-w-16 aspect-h-12">
+                                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Casual jacket" class="w-full h-48 object-cover" data-mock="true" />
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <h3 class="font-semibold text-foreground line-clamp-2" data-bind="item.title">Vintage Denim Jacket (Size L)</h3>
+                                            <span class="bg-chart-3/10 text-chart-3 px-2 py-1 rounded-full text-xs font-medium">Clothes</span>
+                                        </div>
+                                        <p class="text-muted-foreground text-sm mb-3 line-clamp-2" data-bind="item.description">Classic style jacket, perfect for campus. Lightly worn, great quality.</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-lg font-bold text-primary" data-bind="item.price">$45</span>
+                                                <span class="text-xs text-muted-foreground line-through">$120</span>
+                                            </div>
+                                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium btn-animation hover:bg-primary/90" data-event="click:viewItem">
+                                                View
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
+                                            <div class="flex items-center space-x-2 text-xs text-muted-foreground">
+                                                <i class="fas fa-user"></i>
+                                                <span data-bind="item.seller">Jason T.</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1 text-xs text-muted-foreground">
+                                                <i class="fas fa-clock"></i>
+                                                <span>6 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+
+                            <!-- Load More Button -->
+                            <div class="text-center mt-12">
+                                <button class="bg-muted text-muted-foreground px-8 py-3 rounded-lg font-medium btn-animation hover:bg-primary hover:text-primary-foreground">
+                                    <i class="fas fa-arrow-down mr-2"></i>Load More Items
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- @END_COMPONENT: Home Page -->
+
+                <!-- @COMPONENT: Add Item Page -->
+                <div id="add-item-page" class="page-container hidden">
+                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="text-center mb-8 fade-in">
+                            <h1 class="text-3xl font-bold text-foreground mb-4">Post a New Item</h1>
+                            <p class="text-muted-foreground">Share what you want to sell or exchange with fellow students</p>
+                        </div>
+
+                        <!-- @COMPONENT: ItemForm -->
+                        <div class="bg-card rounded-lg shadow-sm border border-border p-6 slide-up">
+                            <form id="item-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="title" class="block text-sm font-medium text-foreground mb-2">Item Title</label>
+                                        <input type="text" id="title" name="title" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="e.g., Calculus Textbook 9th Edition" data-mock="true">
+                                    </div>
+                                    <div>
+                                        <label for="category" class="block text-sm font-medium text-foreground mb-2">Category</label>
+                                        <select id="category" name="category" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                            <option value="">Select a category</option>
+                                            <option value="books">Books</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="clothes">Clothes</option>
+                                            <option value="others">Others</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="description" class="block text-sm font-medium text-foreground mb-2">Description</label>
+                                    <textarea id="description" name="description" rows="4" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Describe your item's condition, why you're selling, any included accessories..." data-mock="true"></textarea>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="price-type" class="block text-sm font-medium text-foreground mb-2">Price Type</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="radio" name="priceType" value="price" class="mr-2" checked data-mock="true">
+                                                <span>Set a price</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="radio" name="priceType" value="exchange" class="mr-2" data-mock="true">
+                                                <span>Exchange only</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div id="price-input">
+                                        <label for="price" class="block text-sm font-medium text-foreground mb-2">Price ($)</label>
+                                        <input type="number" id="price" name="price" min="0" step="0.01" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0.00" data-mock="true">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="image-url" class="block text-sm font-medium text-foreground mb-2">Image URL</label>
+                                    <input type="url" id="image-url" name="imageUrl" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="https://example.com/image.jpg" data-mock="true">
+                                    <p class="text-xs text-muted-foreground mt-1">Paste a link to an image of your item</p>
+                                </div>
+
+                                <div>
+                                    <label for="contact" class="block text-sm font-medium text-foreground mb-2">Contact Information</label>
+                                    <input type="text" id="contact" name="contact" class="w-full px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Email or phone number" data-mock="true">
+                                </div>
+
+                                <div class="flex items-center space-x-4 pt-6">
+                                    <button type="submit" class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium btn-animation hover:bg-primary/90" data-event="click:handleSubmit">
+                                        <i class="fas fa-plus mr-2"></i>Post Item
+                                    </button>
+                                    <button type="button" class="bg-muted text-muted-foreground px-8 py-3 rounded-lg font-medium btn-animation hover:bg-secondary">
+                                        <i class="fas fa-eye mr-2"></i>Preview
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- @END_COMPONENT: ItemForm -->
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: Add Item Page -->
+
+                <!-- @COMPONENT: Item Details Page -->
+                <div id="item-details-page" class="page-container hidden">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Item Image -->
+                            <div class="fade-in">
+                                <!-- Detailed view of the calculus textbook -->
+                                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Calculus textbook detailed view" class="w-full rounded-lg shadow-lg" data-mock="true" />
+                                <div class="grid grid-cols-4 gap-2 mt-4">
+                                    <!-- Additional textbook angle photos -->
+                                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Textbook cover angle" class="w-full h-20 object-cover rounded cursor-pointer hover:opacity-80" data-mock="true" />
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Textbook spine view" class="w-full h-20 object-cover rounded cursor-pointer hover:opacity-80" data-mock="true" />
+                                    <img src="https://pixabay.com/get/gd0702e7246ebad815854632885dd109635a8d3af3eb1c533ed23d62cfbb0954ef9f966501fec3f68e4b2f332108358a9c017baf2a9c2e5824c89d54c2808e32b_1280.jpg" alt="Textbook pages" class="w-full h-20 object-cover rounded cursor-pointer hover:opacity-80" data-mock="true" />
+                                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Textbook condition" class="w-full h-20 object-cover rounded cursor-pointer hover:opacity-80" data-mock="true" />
+                                </div>
+                            </div>
+
+                            <!-- Item Details -->
+                            <div class="slide-up">
+                                <div class="bg-card rounded-lg p-6 shadow-sm border border-border">
+                                    <div class="flex items-start justify-between mb-4">
+                                        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">Books</span>
+                                        <button class="text-muted-foreground hover:text-primary">
+                                            <i class="fas fa-heart text-xl"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <h1 class="text-3xl font-bold text-foreground mb-4" data-bind="item.title">Calculus Early Transcendentals</h1>
+                                    
+                                    <div class="flex items-center space-x-4 mb-6">
+                                        <span class="text-3xl font-bold text-primary" data-bind="item.price">$85</span>
+                                        <span class="text-lg text-muted-foreground line-through">$320</span>
+                                        <span class="bg-chart-2 text-white px-2 py-1 rounded text-sm">73% off</span>
+                                    </div>
+
+                                    <div class="prose prose-gray max-w-none mb-6">
+                                        <h3 class="text-lg font-semibold text-foreground mb-2">Description</h3>
+                                        <p class="text-muted-foreground" data-bind="item.description">
+                                            This is the 9th Edition of Calculus Early Transcendentals textbook in excellent condition. 
+                                            Used for MATH 1151 course at OSU. The book includes all original content with minimal highlighting. 
+                                            No missing pages or significant wear. Perfect for any calculus student looking to save money 
+                                            on expensive textbooks.
+                                        </p>
+                                    </div>
+
+                                    <div class="space-y-4 mb-6">
+                                        <div class="flex items-center justify-between py-2 border-b border-border">
+                                            <span class="text-muted-foreground">Condition</span>
+                                            <span class="font-medium text-foreground">Excellent</span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-border">
+                                            <span class="text-muted-foreground">Edition</span>
+                                            <span class="font-medium text-foreground">9th Edition</span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-border">
+                                            <span class="text-muted-foreground">Course</span>
+                                            <span class="font-medium text-foreground">MATH 1151</span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2">
+                                            <span class="text-muted-foreground">Posted</span>
+                                            <span class="font-medium text-foreground">2 days ago</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Seller Info -->
+                                    <div class="bg-muted rounded-lg p-4 mb-6">
+                                        <div class="flex items-center space-x-3 mb-3">
+                                            <div class="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold">
+                                                S
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold text-foreground" data-bind="item.seller">Sarah M.</h4>
+                                                <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+                                                    <span>⭐ 4.8</span>
+                                                    <span>•</span>
+                                                    <span>23 sales</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground">Engineering student, reliable seller with quick responses.</p>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div class="space-y-3">
+                                        <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-medium btn-animation hover:bg-primary/90" data-event="click:contactSeller">
+                                            <i class="fas fa-comment mr-2"></i>Contact Seller
+                                        </button>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <button class="bg-muted text-muted-foreground py-2 rounded-lg font-medium btn-animation hover:bg-secondary">
+                                                <i class="fas fa-share mr-2"></i>Share
+                                            </button>
+                                            <button class="bg-muted text-muted-foreground py-2 rounded-lg font-medium btn-animation hover:bg-secondary">
+                                                <i class="fas fa-flag mr-2"></i>Report
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Related Items -->
+                        <div class="mt-16">
+                            <h2 class="text-2xl font-bold text-foreground mb-8">Similar Items</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <!-- Similar item cards would go here - abbreviated for brevity -->
+                                <div class="bg-card rounded-lg overflow-hidden shadow-sm border border-border card-hover">
+                                    <!-- Related chemistry textbook -->
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Related chemistry textbook" class="w-full h-32 object-cover" data-mock="true" />
+                                    <div class="p-3">
+                                        <h3 class="font-semibold text-sm text-foreground mb-1">Organic Chemistry</h3>
+                                        <p class="text-xs text-muted-foreground mb-2">8th Edition, excellent condition</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-primary font-bold">$120</span>
+                                            <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-xs btn-animation">View</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: Item Details Page -->
+
+                <!-- @COMPONENT: My Listings Page -->
+                <div id="my-listings-page" class="page-container hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="flex justify-between items-center mb-8 fade-in">
+                            <div>
+                                <h1 class="text-3xl font-bold text-foreground mb-2">My Listings</h1>
+                                <p class="text-muted-foreground">Manage your posted items</p>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium btn-animation hover:bg-primary/90">
+                                <i class="fas fa-plus mr-2"></i>Add New Item
+                            </button>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 slide-up">
+                            <div class="bg-card rounded-lg p-6 border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-list"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-foreground">8</p>
+                                        <p class="text-sm text-muted-foreground">Total Items</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-card rounded-lg p-6 border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-chart-1/10 text-chart-1 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-foreground">156</p>
+                                        <p class="text-sm text-muted-foreground">Total Views</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-card rounded-lg p-6 border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-chart-2/10 text-chart-2 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-foreground">3</p>
+                                        <p class="text-sm text-muted-foreground">Sold</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-card rounded-lg p-6 border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-chart-3/10 text-chart-3 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-foreground">$340</p>
+                                        <p class="text-sm text-muted-foreground">Total Earned</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Listings Table -->
+                        <div class="bg-card rounded-lg shadow-sm border border-border overflow-hidden slide-up">
+                            <div class="px-6 py-4 border-b border-border">
+                                <div class="flex justify-between items-center">
+                                    <h2 class="text-lg font-semibold text-foreground">Your Items</h2>
+                                    <div class="flex items-center space-x-3">
+                                        <select class="bg-background border border-border rounded-lg px-3 py-2 text-sm">
+                                            <option>All Items</option>
+                                            <option>Available</option>
+                                            <option>Sold</option>
+                                            <option>Pending</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-muted">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Item</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Category</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Price</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Views</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-border">
+                                        <tr class="hover:bg-muted/50">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- My listed calculus textbook -->
+                                                    <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="My calculus textbook" class="w-12 h-12 object-cover rounded" data-mock="true" />
+                                                    <div class="ml-4">
+                                                        <div class="text-sm font-medium text-foreground">Calculus Early Transcendentals</div>
+                                                        <div class="text-sm text-muted-foreground">Posted 2 days ago</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">Books</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">$85</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">23</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="bg-chart-2/10 text-chart-2 px-2 py-1 rounded-full text-xs">Available</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="text-primary hover:text-primary/80">Edit</button>
+                                                    <button class="text-destructive hover:text-destructive/80">Delete</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-muted/50">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- My listed laptop -->
+                                                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" alt="My laptop" class="w-12 h-12 object-cover rounded" data-mock="true" />
+                                                    <div class="ml-4">
+                                                        <div class="text-sm font-medium text-foreground">MacBook Pro 13"</div>
+                                                        <div class="text-sm text-muted-foreground">Posted 1 week ago</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="bg-chart-1/10 text-chart-1 px-2 py-1 rounded-full text-xs">Electronics</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">$850</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">45</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="bg-chart-3/10 text-chart-3 px-2 py-1 rounded-full text-xs">Pending</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="text-primary hover:text-primary/80">Edit</button>
+                                                    <button class="text-destructive hover:text-destructive/80">Delete</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: My Listings Page -->
+            </main>
+            <!-- @END_COMPONENT: Main Content -->
+
+            <!-- Footer -->
+            <footer class="bg-card border-t border-border mt-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="col-span-1 md:col-span-2">
+                            <div class="flex items-center space-x-2 mb-4">
+                                <i class="fas fa-exchange-alt text-primary text-xl"></i>
+                                <span class="text-xl font-bold text-primary">BarterHub</span>
+                            </div>
+                            <p class="text-muted-foreground mb-4">The trusted marketplace for college students to buy, sell, and exchange items with fellow students.</p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-facebook text-xl"></i></a>
+                                <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                                <a href="#" class="text-muted-foreground hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground mb-4">Quick Links</h3>
+                            <ul class="space-y-2 text-muted-foreground">
+                                <li><a href="#" class="hover:text-primary">Browse Items</a></li>
+                                <li><a href="#" class="hover:text-primary">Post an Item</a></li>
+                                <li><a href="#" class="hover:text-primary">How it Works</a></li>
+                                <li><a href="#" class="hover:text-primary">Safety Tips</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground mb-4">Support</h3>
+                            <ul class="space-y-2 text-muted-foreground">
+                                <li><a href="#" class="hover:text-primary">Help Center</a></li>
+                                <li><a href="#" class="hover:text-primary">Contact Us</a></li>
+                                <li><a href="#" class="hover:text-primary">Privacy Policy</a></li>
+                                <li><a href="#" class="hover:text-primary">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
+                        <p>&copy; 2024 BarterHub. All rights reserved. Made with ❤️ for college students.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- @END_COMPONENT: App -->
+    </div>
+
+    <script>
+        // TODO: Implement React Router for navigation
+        // TODO: Implement Context API for state management
+        // TODO: Implement Framer Motion animations
+        
+        // Basic page navigation simulation
+        (function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = {
+                'home': document.getElementById('home-page'),
+                'add-item': document.getElementById('add-item-page'),
+                'my-listings': document.getElementById('my-listings-page'),
+                'item-details': document.getElementById('item-details-page')
+            };
+
+            function showPage(pageId) {
+                // Hide all pages
+                Object.values(pages).forEach(page => {
+                    if (page) page.classList.add('hidden');
+                });
+                
+                // Show selected page
+                if (pages[pageId]) {
+                    pages[pageId].classList.remove('hidden');
+                }
+
+                // Update nav active state
+                navLinks.forEach(link => {
+                    link.classList.remove('active', 'text-primary', 'font-medium');
+                    link.classList.add('text-foreground');
+                });
+                
+                const activeLink = document.querySelector(`[href="#${pageId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active', 'text-primary', 'font-medium');
+                    activeLink.classList.remove('text-foreground');
+                }
+            }
+
+            // Navigation event listeners
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href').replace('#', '');
+                    showPage(pageId);
+                });
+            });
+
+            // Category filter simulation
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                        b.classList.add('bg-muted', 'text-muted-foreground');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-primary-foreground');
+                    btn.classList.remove('bg-muted', 'text-muted-foreground');
+                });
+            });
+
+            // View item buttons
+            const viewButtons = document.querySelectorAll('[data-event="click:viewItem"]');
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showPage('item-details');
+                });
+            });
+
+            // Price type toggle in form
+            const priceTypeRadios = document.querySelectorAll('input[name="priceType"]');
+            const priceInput = document.getElementById('price-input');
+            
+            priceTypeRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    if (radio.value === 'exchange') {
+                        priceInput.style.display = 'none';
+                    } else {
+                        priceInput.style.display = 'block';
+                    }
+                });
+            });
+
+            // Form submission
+            const itemForm = document.getElementById('item-form');
+            if (itemForm) {
+                itemForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // TODO: Implement form submission logic with Context API
+                    alert('Item posted successfully! (This would be handled by Context API in the real app)');
+                    showPage('home');
+                });
+            }
+
+            // Initialize with home page
+            showPage('home');
+        })();
+    </script>
+</body>
+</html>
